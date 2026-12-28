@@ -1753,6 +1753,14 @@ h2.rv.in{transform:none;letter-spacing:-.03em!important;transition:opacity 1s,tr
     syncPlan(curPlan()); am.hidden = false; document.body.style.overflow = "hidden"; setTimeout(() => $("name").focus({ preventScroll: true }), 300); };
   const closeAm = () => { am.hidden = true; document.body.style.overflow = ""; };
   $("openApply").addEventListener("click", openAm);
+  // 바로 신청 링크: 주소 끝이 #quick 이면 설명을 건너뛰고 신청 팝업을 바로 엽니다
+  const quick = () => {
+    if (!/^#quick/.test(location.hash)) return;
+    $("apply").scrollIntoView({ block: "center" });
+    if (phase() === "open") setTimeout(openAm, 400);
+  };
+  window.addEventListener("hashchange", quick);
+  setTimeout(quick, 300);
   am.querySelectorAll("[data-close]").forEach(el => el.addEventListener("click", closeAm));
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !am.hidden) closeAm(); });
   am.querySelectorAll(".cp").forEach(c => c.addEventListener("click", async () => {
