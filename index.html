@@ -690,7 +690,12 @@ details div{margin-top:6px;background:#0a1028;border-radius:10px;padding:12px;li
       <p class="am-n">입금 확인 후 신청이 확정되며, 확정 안내를 보내드려요.<br>궁금한 점은 <a href="https://pf.kakao.com/_xjxcBMG" target="_blank" rel="noopener" style="color:var(--y)">카카오톡 채널</a>로 문의해주세요.</p>
       <p class="fail" id="fail">전송 중 문제가 생겼어요. 잠시 후 다시 시도해주세요.</p>
     </form>
-    <div class="done" id="done"><div class="ok">✓</div><b>신청서 접수 완료!</b><p id="doneP">입금 확인 후 신청 확정 안내를 보내드릴게요.<br>1월 5일(화) 스터디 자료가 먼저 제공됩니다.<br>1월, 목표를 향해 같이 달려봐요 🔥</p><button class="btn" type="button" data-close style="margin-top:18px">확인</button></div>
+    <div class="done" id="done"><canvas id="cfx" aria-hidden="true"></canvas><div class="ok2">🎉</div><p class="dk">축하합니다!</p><b>선착순 참여가 완료되었습니다!</b>
+      <div class="dbox"><p>📩 <b>1월 5일(화)</b>, 이메일로 스터디 자료가 <b>전부</b> 제공될 예정이에요.</p><p class="dsm">혹시 못 받으셨다면 아래 카카오톡 채널로 연락주세요.</p><a class="kch dk2" href="https://pf.kakao.com/_xjxcBMG" target="_blank" rel="noopener">💬 카카오톡 채널로 문의하기</a></div>
+      <p id="doneP" class="dmsg">에이텐츠(AI X Contents) 스터디에서<br>AI를 활용해 <em>10배 빠르게</em> 콘텐츠를 기획하고 올려봐요.<br><b>우리의 속도는 남들과 다를 거예요.</b><br><br>다시 한번, 진심으로 축하드립니다 🔥</p>
+      <p class="dnote">※ 입금 내역은 순차적으로 확인해 확정 안내를 드려요</p>
+      <div class="dchat"><p>📢 스터디 안내·공지사항은 아래 <b>단톡방</b>에서도 진행돼요.<br>미리 들어와 계시면 놓치지 않으실 수 있어요!</p><a href="https://open.kakao.com/o/gUaM5M3g" target="_blank" rel="noopener">👥 에이텐츠 1기 단톡방 입장하기</a></div>
+      <button class="btn" type="button" data-close style="margin-top:16px">확인</button></div>
   </div>
 </div>
 
@@ -973,6 +978,21 @@ body{font-weight:400;letter-spacing:-.015em}
 .ph2 .btn1{top:22%;height:9%}.ph2 .btn2{top:34%;height:14%}
 .bub2{position:absolute;left:50%;top:50%;white-space:nowrap;padding:8px 14px;border-radius:16px;font-size:clamp(12px,3.4vw,15px);font-weight:500;letter-spacing:-.02em;color:#ffe9e9;background:linear-gradient(160deg,#7a2424,#4a1414);border:1px solid rgba(255,140,140,.35);box-shadow:0 0 22px rgba(255,60,60,.45),inset 0 1px 0 rgba(255,255,255,.25);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);will-change:transform,opacity,filter}
 .bub2::after{content:none}
+/* done: celebration */
+.done{position:relative}
+#cfx{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);pointer-events:none;z-index:3}
+.done .ok2{font-size:56px;line-height:1;margin:6px auto 10px;animation:pop3 .7s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes pop3{from{transform:scale(.2) rotate(-30deg);opacity:0}to{transform:none;opacity:1}}
+.done .dk{color:var(--y);font-weight:800;font-size:18px;margin:0 0 4px;letter-spacing:-.02em}
+.done > b{display:block;font-size:clamp(21px,6vw,26px);line-height:1.3;letter-spacing:-.03em}
+.dbox{margin:18px 0 0;padding:16px 14px;border-radius:14px;background:rgba(242,212,107,.07);border:1px solid rgba(242,212,107,.3);text-align:center}
+.dbox p{margin:0;font-size:15px;line-height:1.55;color:#e8e8e8}.dbox p b{color:var(--y)}
+.dbox .dsm{margin-top:6px;font-size:13px;color:#9a9a9a}
+.dbox .dk2{display:inline-block;margin-top:12px;padding:10px 16px;border-radius:10px;background:#FEE500;color:#191919;font-weight:700;font-size:14px;text-decoration:none}
+.done .dmsg{margin-top:18px;font-size:15px;line-height:1.7;color:#cfcfcf}.done .dmsg em{font-style:normal;color:var(--y);font-weight:700}.done .dmsg b{color:#fff}
+.done .dnote{margin-top:12px;font-size:12px;color:#777}
+.dchat{margin-top:16px;padding:14px;border-radius:14px;background:rgba(254,229,0,.08);border:1px dashed rgba(254,229,0,.5)}.dchat p{margin:0;font-size:14px;line-height:1.6;color:#e8e8e8}.done .dchat b{display:inline!important;font-size:inherit!important;margin:0!important;color:#FEE500}.dchat a{display:block;margin-top:10px;padding:12px;border-radius:10px;background:#FEE500;color:#191919;font-weight:800;font-size:15px;text-decoration:none}
+.done .dbox b,.done .dmsg b{display:inline!important;font-size:inherit!important;margin:0!important;line-height:inherit!important}.done .dmsg b{font-size:16px!important}
 .f .opt{font-size:12px;font-weight:500;color:#8a8a8a;margin-left:4px}.f .hint{margin-top:6px;font-size:12px;color:#8a8a8a}
 /* red OPEN stamp */
 .stp-host{position:relative;overflow:visible!important}
@@ -1866,6 +1886,23 @@ h2.rv.in{transform:none;letter-spacing:-.03em!important;transition:opacity 1s,tr
   const qs = new URLSearchParams(location.search);
   const source = ["utm_source", "utm_medium", "utm_campaign"].map(k => qs.get(k)).filter(Boolean).join(" / ") || document.referrer || "direct";
 
+  // 폭죽
+  const confetti = () => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const c = $("cfx"), x = c.getContext("2d"), dpr = Math.min(2, devicePixelRatio || 1);
+    const W = c.clientWidth, H = c.clientHeight; c.width = W * dpr; c.height = H * dpr; x.scale(dpr, dpr);
+    const COL = ["#f2d46b", "#ff4d6d", "#ffffff", "#7ad3ff", "#ffb347", "#c48bff"], P = [];
+    const burst = (bx, by, n) => { for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, v = 4 + Math.random() * 7;
+      P.push({ x: bx, y: by, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 4, r: 3 + Math.random() * 4, c: COL[i % COL.length], rot: Math.random() * 6, vr: (Math.random() - .5) * .4, life: 1, sq: Math.random() < .6 }); } };
+    burst(W * .5, H * .18, 90); setTimeout(() => burst(W * .2, H * .25, 60), 250); setTimeout(() => burst(W * .8, H * .25, 60), 450); setTimeout(() => burst(W * .5, H * .12, 70), 900);
+    const t0 = performance.now();
+    const step = t => { x.clearRect(0, 0, W, H);
+      P.forEach(p => { p.vy += .22; p.vx *= .985; p.vy *= .985; p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.life -= .006;
+        x.save(); x.globalAlpha = Math.max(0, p.life); x.translate(p.x, p.y); x.rotate(p.rot); x.fillStyle = p.c;
+        if (p.sq) x.fillRect(-p.r, -p.r / 2, p.r * 2, p.r); else { x.beginPath(); x.arc(0, 0, p.r / 1.4, 0, 7); x.fill(); } x.restore(); });
+      if (t - t0 < 4200) requestAnimationFrame(step); else x.clearRect(0, 0, W, H); };
+    requestAnimationFrame(step);
+  };
   // 제출
   $("form").addEventListener("submit", async e => {
     e.preventDefault();
@@ -1894,7 +1931,7 @@ h2.rv.in{transform:none;letter-spacing:-.03em!important;transition:opacity 1s,tr
     try {
       if (PREVIEW || /^(file:|http:\/\/(localhost|127\.0\.0\.1))/.test(location.href)) await new Promise(r => setTimeout(r, 700));
       else await fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", body });
-      $("form").style.display = "none"; $("done").style.display = "block"; am.querySelector(".am-box").scrollTop = 0;
+      $("form").style.display = "none"; $("done").style.display = "block"; am.querySelector(".am-box").scrollTop = 0; confetti();
       $("openApply").textContent = "신청서 접수 완료 ✓"; $("openApply").disabled = true;
       sticky.remove();
     } catch (err) {
