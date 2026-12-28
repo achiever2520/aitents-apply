@@ -64,9 +64,9 @@ h2{font-size:clamp(28px,7.4vw,40px);line-height:1.22;font-weight:800;letter-spac
   <div class="w">
     <div class="brand rv in"><b>AI X Contents <i>SNS Study</i></b><span>에이텐츠 스터디 1기</span></div>
     <div style="text-align:center" class="rv in"><span class="tag"><span class="dot"></span>12.28 – 12.31 선착순 얼리버드 신청 중</span></div>
-    <p class="sigh solemn" id="sigh"><span class="sw">성취자분들은</span><br><span class="sw ul">더 이상</span> <span class="sw">뒤처지지</span> <span class="sw">않으셨으면</span><br><span class="sw">좋겠습니다.</span></p>
+    <p class="sigh solemn" id="sigh"><span class="sw">왕초보도</span> <span class="sw">하루 1개 콘텐츠,</span><br><span class="sw ul">쉽고 빠르고 재밌게</span><br><span class="sw">AI의 도움으로</span> <span class="sw">올리게 됩니다.</span></p>
     <div class="orbit rv in d1" id="orbit" aria-hidden="true">
-      <div class="ph2"><i class="btn1"></i><i class="btn2"></i><div class="scr"></div></div>
+      <div class="ph2"><i class="btn1"></i><i class="btn2"></i><div class="scr"><div class="ig2"><div class="ig2-top"><span class="ig2-day">Day <b id="pDay">1</b></span><span class="ig2-ai">✨ AI</span></div><div class="ig2-pro"><span class="ig2-av"></span><div><b id="pPost">0</b><small>게시물</small></div><div><b id="pFol">0</b><small>팔로워</small></div></div><div class="ig2-grid" id="pGrid"></div><div class="ig2-toast" id="pToast">✅ 오늘의 콘텐츠 업로드!</div></div></div></div>
     </div>
     <h1 class="in"><span class="ln tl1"><span id="typeH" aria-label="대(大)크리에이터 시대,">&nbsp;</span></span><span class="ln"><span>누구나 <span class="hl y"><span id="kCnt">0</span> 팔로워</span>로</span></span><span class="ln"><span>내 것을 팔고 싶어 합니다.</span></span></h1>
     <p class="sub rv in d3">하지만 왕초보가 시작부터<br>AI로 콘텐츠를 만들면 <b class="no">절대</b> 안 됩니다.<br><br>AI를 <b class="y">‘이렇게’</b> 써야<br>단기간에 빠르게 성장합니다.</p>
@@ -964,8 +964,35 @@ body{font-weight:400;letter-spacing:-.015em}
 .ph2 .btn1{top:22%;height:9%}.ph2 .btn2{top:34%;height:14%}
 .bub2{position:absolute;left:50%;top:50%;white-space:nowrap;padding:8px 14px;border-radius:16px;font-size:clamp(12px,3.4vw,15px);font-weight:500;letter-spacing:-.02em;color:#ffe9e9;background:linear-gradient(160deg,#7a2424,#4a1414);border:1px solid rgba(255,140,140,.35);box-shadow:0 0 22px rgba(255,60,60,.45),inset 0 1px 0 rgba(255,255,255,.25);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);will-change:transform,opacity,filter}
 .bub2::after{content:none}
+/* hero phone v2: AI로 매일 1개씩 올라가는 피드 */
+.ig2{position:absolute;inset:0;padding:16px 8px 8px;display:flex;flex-direction:column;gap:7px;overflow:hidden;border-radius:21px}
+.ig2-top{display:flex;justify-content:space-between;align-items:center}
+.ig2-day{font-size:10px;font-weight:700;color:#fff;background:rgba(255,255,255,.1);border-radius:999px;padding:2px 7px}
+.ig2-day b{color:var(--y)}
+.ig2-ai{font-size:9px;font-weight:800;color:#111;background:var(--y);border-radius:999px;padding:2px 6px;animation:aiP 1.2s ease-in-out infinite}
+@keyframes aiP{50%{box-shadow:0 0 10px rgba(242,212,107,.9)}}
+.ig2-pro{display:flex;align-items:center;gap:6px;padding:2px 2px 6px;border-bottom:1px solid rgba(255,255,255,.08)}
+.ig2-av{width:24px;height:24px;border-radius:50%;flex:none;border:2px solid transparent;background:linear-gradient(#3a3a3a,#3a3a3a) padding-box,conic-gradient(#f2d46b,#ff4d6d,#c13584,#f2d46b) border-box}
+.ig2-pro div{flex:1;text-align:center;line-height:1.1}
+.ig2-pro b{display:block;font-size:12px;color:#fff;font-variant-numeric:tabular-nums}
+.ig2-pro div:last-child b{color:var(--y)}
+.ig2-pro small{font-size:8px;color:#8a8a8a}
+.ig2-pro b.bump{animation:bump .35s ease-out}
+@keyframes bump{40%{transform:scale(1.25)}}
+.ig2-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;align-content:start}
+.ig2-grid .tl{aspect-ratio:9/12;border-radius:3px;position:relative;overflow:hidden;background:var(--tc)}
+.ig2-grid .tl::after{content:"▶ " attr(data-v);position:absolute;left:3px;bottom:2px;font-size:7px;font-style:normal;font-weight:700;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.ig2-grid .tl.new{animation:tIn .55s cubic-bezier(.2,1.5,.4,1) both}
+.ig2-grid .tl.new::before{content:"✨";position:absolute;right:2px;top:1px;font-size:9px;opacity:0;animation:spk .9s ease-out}
+@keyframes tIn{from{transform:scale(.3);opacity:0;filter:brightness(2)}}
+@keyframes spk{0%{opacity:0;transform:scale(.4)}40%{opacity:1;transform:scale(1.3)}100%{opacity:0;transform:scale(1)}}
+.ig2-toast{position:absolute;left:8px;right:8px;bottom:10px;text-align:center;font-size:9px;font-weight:700;color:#111;background:#fff;border-radius:8px;padding:5px 4px;opacity:0;transform:translateY(8px);transition:.3s}
+.ig2-toast.on{opacity:1;transform:none}
+.bub2.pk{color:#fff;background:linear-gradient(160deg,#ff4d6d,#d9174a);border-color:rgba(255,180,190,.5);box-shadow:0 0 22px rgba(255,77,109,.45)}
+.bub2.gd{color:#111;background:linear-gradient(160deg,#f7e08a,#e0b93f);border-color:rgba(255,240,180,.6);box-shadow:0 0 22px rgba(242,212,107,.45)}
+.orbit::before{background:radial-gradient(ellipse,rgba(242,212,107,.28),transparent 70%)!important}
 .orbit::before{content:"";position:absolute;left:50%;bottom:4%;width:60%;height:30px;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(255,60,60,.25),transparent 70%);filter:blur(8px)}
-.hero .sigh{white-space:pre-line;text-align:center;margin:22px 0 0;min-height:3.8em;font-size:clamp(24px,7vw,40px);font-weight:700;font-style:normal;color:#fff;letter-spacing:-.04em;line-height:1.25;text-shadow:0 0 30px rgba(255,80,80,.35)}
+.hero .sigh{white-space:pre-line;text-align:center;margin:22px 0 0;min-height:3.8em;font-size:clamp(22px,6.4vw,38px);font-weight:700;font-style:normal;color:#fff;letter-spacing:-.04em;line-height:1.25;text-shadow:0 0 30px rgba(242,212,107,.28)}
 .hero .sigh::after{height:.9em;width:3px}
 
 /* AI tools floating glass cards */
@@ -1231,7 +1258,7 @@ h2 .h2sub{display:block;margin-top:8px;font-family:"Inter Tight",Pretendard,sans
 .sw.ul{color:var(--y);position:relative;border:0!important}
 .sw.ul::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;background:var(--y);transform:scaleX(0);transform-origin:left;animation:dx2 .9s 1.5s cubic-bezier(.7,0,.2,1) forwards}
 .hero .sigh.solemn{animation:solemnGlow 3s 2.4s ease-in-out infinite}
-@keyframes solemnGlow{50%{text-shadow:0 0 40px rgba(255,80,80,.55)}}
+@keyframes solemnGlow{50%{text-shadow:0 0 40px rgba(242,212,107,.5)}}
 /* headline timing after the opening line */
 .hero h1 .tl1>span{transform:none;animation:none}
 #typeH.typing-c::after{content:"";display:inline-block;width:3px;height:.85em;background:var(--y);margin-left:3px;vertical-align:-.05em;animation:caret .7s steps(1) infinite}
@@ -1548,8 +1575,8 @@ h2.rv.in{transform:none;letter-spacing:-.03em!important;transition:opacity 1s,tr
 
   // ===== 히어로: 폰 주위를 도는 알림 말풍선 =====
   { const box = $("orbit");
-    const MSG = ["조회수 12", "팔로워 그대로", "오늘 뭐 올리지?", "도달 0", "좋아요 2개", "AI로 만들었는데…", "또 묻혔다", "생각만 3개월째", "조회수 8", "팔로워 -1"];
-    const bs = MSG.map((m, i) => { const el = document.createElement("div"); el.className = "bub2"; el.textContent = m; box.append(el);
+    const MSG = [["❤️ 1.2K","pk"], ["✨ AI 기획본 완성","gd"], ["👤 +100","pk"], ["▶ 조회수 10.2만","pk"], ["✅ 오늘도 업로드","gd"], ["💬 댓글 57","pk"], ["⏱ 1시간 컷","gd"], ["👤 +1,000","pk"], ["🔥 릴스 떡상","pk"], ["📈 도달 +320%","gd"]];
+    const bs = MSG.map(([m, c], i) => { const el = document.createElement("div"); el.className = "bub2 " + c; el.textContent = m; box.append(el);
       return { el, a: i / MSG.length * Math.PI * 2, y: ((i * 37) % 100) / 100 - .5, sp: .32 + (i % 3) * .05 }; });
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let last = performance.now();
@@ -1568,6 +1595,32 @@ h2.rv.in{transform:none;letter-spacing:-.03em!important;transition:opacity 1s,tr
       if (!still) requestAnimationFrame(frame);
     };
     requestAnimationFrame(frame);
+  }
+
+  // ===== 히어로 폰: 매일 1개씩 AI로 올라가는 피드 =====
+  { const grid = $("pGrid"), dE = $("pDay"), pE = $("pPost"), fE = $("pFol"), toast = $("pToast");
+    const COL = ["linear-gradient(160deg,#f7e08a,#e0b93f)","linear-gradient(160deg,#ff8aa0,#d9174a)","linear-gradient(160deg,#9bb8ff,#4b5fd6)","linear-gradient(160deg,#8ff0c0,#1f9e6e)","linear-gradient(160deg,#ffb27a,#e5641f)","linear-gradient(160deg,#d3a6ff,#7b3fd1)"];
+    const V = ["1.2만","8,340","3.1만","5,912","12만","2.4만","9,870","4.6만","1.8만","30만"];
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let day = 0;
+    const bump = el => { el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); };
+    const add = anim => {
+      day++;
+      if (day > 30) { day = 1; grid.innerHTML = ""; }
+      const t = document.createElement("span");
+      t.style.setProperty("--tc", COL[day % COL.length]); t.dataset.v = V[day % V.length]; t.className = anim ? "tl new" : "tl";
+      grid.prepend(t);
+      while (grid.children.length > 12) grid.lastChild.remove();
+      dE.textContent = day; pE.textContent = day; fE.textContent = Math.round(1000 * Math.pow(day / 30, 1.6)).toLocaleString();
+    };
+    const step = () => {
+      add(true); bump(fE);
+      toast.textContent = day === 30 ? "🎉 1,000 팔로워 달성!" : "✅ 오늘의 콘텐츠 업로드!";
+      toast.classList.add("on"); setTimeout(() => toast.classList.remove("on"), day === 30 ? 2000 : 650);
+      setTimeout(step, day === 30 ? 2800 : day < 6 ? 950 : 560);
+    };
+    if (still) { while (day < 30) add(false); }
+    else setTimeout(step, 1200);
   }
 
   // ===== 1월 달력 채우기 비교 =====
